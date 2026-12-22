@@ -22,3 +22,25 @@ class EventStatus(models.Model):
 
     def __str__(self):
         return self.label
+
+    class Client(models.Model):
+        """Entreprise cliente ou prospect suivi par l'équipe de vente."""
+        first_name = models.CharField(max_length=25)
+        last_name = models.CharField(max_length=25)
+        email = models.EmailField(max_length=100, unique=True)
+        phone = models.CharField(max_length=20, blank=True)
+        mobile = models.CharField(max_length=20, blank=True)
+        company_name = models.CharField(max_length=250)
+        is_prospect = models.BooleanField(default=True)
+        date_created = models.DateTimeField(auto_now_add=True)
+        date_updated = models.DateTimeField(auto_now=True)
+        sales_contact = models.ForeignKey(
+            settings.AUTH_USER_MODEL,
+            on_delete=models.SET_NULL,
+            null=True,
+            blank=True,
+            related_name='clients',
+        )
+
+        def __str__(self):
+            return f"{self.company_name} ({self.first_name} {self.last_name})"
