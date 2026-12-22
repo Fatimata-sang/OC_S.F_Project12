@@ -1,3 +1,10 @@
-from django.db import models
+from django.contrib.auth.models import AbstractUser
 
-# Create your models here.
+
+class User(AbstractUser):
+    """Utilisateur du CRM.
+
+    Le rôle est défini par les groupes Django (Vente, Support).
+    L'équipe de gestion correspond aux utilisateurs administrateurs.
+    """
+    pass
